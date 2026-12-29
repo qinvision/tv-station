@@ -3,591 +3,367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全国网络广播电视台导航</title>
+<title>全国网络广播电视台导航 · 备份</title>
 <style>
-  :root{
-    --bg:#0b1020;
-    --bg-2:#111833;
-    --card:rgba(255,255,255,.055);
-    --card-hover:rgba(255,255,255,.09);
-    --line:rgba(255,255,255,.10);
-    --line-strong:rgba(255,255,255,.22);
-    --txt:#eef2ff;
-    --txt-2:#9aa6c7;
-    --txt-3:#6b7699;
-    --accent:#38bdf8;
-    --accent-2:#818cf8;
-    --amber:#f59e0b;
-    --red:#f87171;
-    --green:#34d399;
-    --radius:18px;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
-    --glow1:rgba(129,140,248,.18);
-    --glow2:rgba(56,189,248,.14);
-    --on-accent:#06101f;
-  }
-  html[data-theme="light"]{
-    --bg:#f3f6fc;
-    --bg-2:#ffffff;
-    --card:rgba(255,255,255,.72);
-    --card-hover:rgba(255,255,255,.95);
-    --line:rgba(15,23,42,.10);
-    --line-strong:rgba(15,23,42,.18);
-    --txt:#1e293b;
-    --txt-2:#55637d;
-    --txt-3:#8a97b1;
-    --glow1:rgba(129,140,248,.20);
-    --glow2:rgba(56,189,248,.16);
-    --shadow:0 10px 28px rgba(30,41,59,.12);
-    --on-accent:#06101f;
-  }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,-apple-system,sans-serif;
-    color:var(--txt);
-    background:
-      radial-gradient(1200px 600px at 80% -10%, var(--glow1), transparent 60%),
-      radial-gradient(1000px 500px at -10% 20%, var(--glow2), transparent 55%),
-      var(--bg);
-    min-height:100vh;line-height:1.5;
-  }
-  .wrap{max-width:1280px;margin:0 auto;padding:0 24px 60px}
-
-  /* ===== Hero ===== */
-  header.hero{padding:24px 0 14px}
-  .hero-grid{display:flex;gap:18px;align-items:stretch;flex-wrap:wrap}
-  .hero-main{flex:1;min-width:280px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
-  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 1.8s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  h1{font-size:clamp(26px,3.6vw,32px);font-weight:800;letter-spacing:.02em;line-height:1.2}
-  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{margin-top:8px;color:var(--txt-2);font-size:clamp(13px,1.5vw,15px);max-width:600px}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;color:#eef2ff;background:#0b1020;min-height:100vh;line-height:1.5;
+    background-image:radial-gradient(1200px 600px at 80% -10%,rgba(129,140,248,.18),transparent 60%),radial-gradient(1000px 500px at -10% 20%,rgba(56,189,248,.14),transparent 55%)}
+  .wrap{max-width:1280px;margin:0 auto;padding:28px 24px 60px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.18em;color:#38bdf8;text-transform:uppercase;margin-bottom:10px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8}
+  h1{font-size:clamp(26px,3.6vw,32px);font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:8px;color:#9aa6c7;font-size:14px}
   .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:104px}
+  .stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:10px 16px;min-width:104px}
   .stat .num{font-size:22px;font-weight:800}
-  .stat .label{font-size:13px;color:var(--txt-2);margin-top:2px}
-
-  /* ===== 时钟 / 当天日期卡片 ===== */
-  .clock-card{flex:0 0 250px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
-  .clock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-  .clock-tz{font-size:12px;color:var(--txt-3);letter-spacing:.1em}
-  .clock-time{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-  .clock-time .sec{font-size:16px;color:var(--accent);margin-left:4px}
-  .clock-date{font-size:13px;color:var(--txt-2);margin-top:2px}
-
-  /* ===== 工具条 ===== */
-  .toolbar{position:sticky;top:0;z-index:20;padding:16px 0;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
-  .toolbar-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .search{position:relative;flex:1;min-width:200px;max-width:340px}
-  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--txt-3)}
-  .search input{width:100%;padding:11px 16px 11px 44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;outline:none;transition:.2s}
-  .search input::placeholder{color:var(--txt-3)}
-  .search input:focus{border-color:var(--accent);background:var(--card-hover)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line);background:var(--card);color:var(--txt-2);padding:9px 15px;border-radius:999px;font-size:14px;cursor:pointer;transition:.18s}
-  .chip:hover{color:var(--txt);border-color:var(--line-strong)}
-  .chip.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--on-accent);border-color:transparent;font-weight:600}
-  .select{border:1px solid var(--line);background:var(--card);color:var(--txt-2);padding:9px 14px;border-radius:12px;font-size:14px;cursor:pointer;outline:none}
-  .select option{background:var(--bg-2);color:var(--txt)}
-  .spacer{flex:1}
-  .btn{border:1px solid transparent;padding:10px 18px;border-radius:13px;font-size:14px;cursor:pointer;transition:.18s;font-weight:600}
-  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--on-accent)}
-  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--txt-2)}
-  .btn-ghost:hover{color:var(--txt);border-color:var(--line-strong)}
-
-  /* ===== 分组标题 ===== */
+  .stat .label{font-size:13px;color:#9aa6c7}
   .group{margin-top:32px}
   .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
   .group-head h2{font-size:19px;font-weight:700}
-  .group-head .count{color:var(--txt-3);font-size:13px}
-  .group-head .line{flex:1;height:1px;background:var(--line)}
-
-  /* ===== 卡片网格 ===== */
+  .group-head .count{color:#6b7699;font-size:13px}
+  .group-head .line{flex:1;height:1px;background:rgba(255,255,255,.10)}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .card{
-    display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--txt);
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:12px 14px;transition:.22s;position:relative;
-  }
-  .card.dragging{opacity:.4}
-  .card.drag-over{border-color:var(--accent)}
-  .card:hover{background:var(--card-hover);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card{display:flex;gap:12px;align-items:center;text-decoration:none;color:#eef2ff;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:12px 14px;transition:.2s}
+  .card:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
   .badge{flex:0 0 44px;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
   .info{flex:1;min-width:0}
   .name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+  .url{font-size:12px;color:#6b7699;word-break:break-all;margin-top:3px}
   .tag{font-size:12px;padding:2px 9px;border-radius:8px;line-height:1.4}
-  .tag.login{background:rgba(245,158,11,.15);color:var(--amber)}
-  .tag.offline{background:rgba(248,113,113,.15);color:var(--red)}
-  .tag.city{background:rgba(56,189,248,.14);color:var(--accent)}
-  .ops{flex:0 0 auto;display:flex;flex-direction:column;gap:3px}
-  .ops button{width:24px;height:24px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--txt-3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
-  .ops button:hover{color:var(--txt);border-color:var(--line-strong)}
-  .ops button.del:hover{color:var(--red);border-color:rgba(248,113,113,.4)}
-  .go{flex:0 0 auto;color:var(--txt-3)}
-  .card:hover .go{color:var(--accent)}
-
-  .empty{padding:60px 0;text-align:center;color:var(--txt-3)}
-  .empty .big{font-size:40px;margin-bottom:10px}
-
-  /* ===== 弹窗 ===== */
-  .modal-mask{position:fixed;inset:0;background:rgba(4,8,18,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-  .modal-mask.show{display:flex}
-  .modal{width:100%;max-width:440px;background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
-  .modal h3{font-size:19px;margin-bottom:18px}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:13px;color:var(--txt-2);margin-bottom:6px}
-  .field input,.field select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;outline:none}
-  .field input:focus,.field select:focus{border-color:var(--accent)}
-  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
-
-  footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);color:var(--txt-3);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-  footer .btn{padding:8px 14px;font-size:13px}
-
-  @media (max-width:1024px){
-    .grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (max-width:760px){
-    .wrap{padding:0 16px 40px}
-    .clock-card{flex:1 1 100%}
-    .grid{grid-template-columns:1fr}
-    .card{padding:14px;gap:12px}
-    .badge{flex-basis:44px;width:44px;height:44px;font-size:18px;border-radius:12px}
-  }
+  .tag.login{background:rgba(245,158,11,.15);color:#f59e0b}
+  .tag.offline{background:rgba(248,113,113,.15);color:#f87171}
+  .tag.city{background:rgba(56,189,248,.14);color:#38bdf8}
+  .hidden-box{margin-top:36px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:16px 18px}
+  .hidden-box summary{cursor:pointer;color:#9aa6c7;font-size:15px;font-weight:600}
+  .hidden-box ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .hidden-box li{display:grid;grid-template-columns:1.4fr 1fr 2fr 1fr;gap:10px;font-size:13px;color:#9aa6c7;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:10px}
+  .h-name{color:#eef2ff;font-weight:600}
+  .h-url{word-break:break-all}
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.10);color:#6b7699;font-size:13px}
+  @media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){.wrap{padding:0 16px 40px}.grid{grid-template-columns:1fr}.hidden-box li{grid-template-columns:1fr}}
 </style>
-<script>
-  // 主题初始化：优先本地存储，否则跟随系统，避免首屏闪烁
-  (function(){
-    let t = localStorage.getItem("tv_dir_theme");
-    if(t !== "light" && t !== "dark"){
-      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    }
-    document.documentElement.dataset.theme = t;
-  })();
-</script>
 </head>
 <body>
 <div class="wrap">
-
-  <header class="hero">
-    <div class="hero-grid">
-      <div class="hero-main">
-        <div class="eyebrow"><span class="dot"></span> Live TV Directory</div>
-        <h1>全国<span class="grad">网络广播电视台</span>导航</h1>
-        <p class="sub">数据来源：电视台相关官方网页。</p>
-        <div class="stats" id="stats"></div>
-      </div>
-
-      <aside class="clock-card">
-        <div class="clock-top">
-          <span class="clock-tz">北京时间 · UTC+8</span>
-        </div>
-        <div class="clock-time" id="clockTime">--:--<span class="sec">--</span></div>
-        <div class="clock-date" id="clockDate">--</div>
-      </aside>
-    </div>
-  </header>
-
-  <div class="toolbar">
-    <div class="toolbar-inner">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="text" placeholder="搜索电视台名称 / 省份…">
-      </div>
-      <div class="chips" id="chips">
-        <button class="chip active" data-g="all">全部</button>
-        <button class="chip" data-g="central">中央台</button>
-        <button class="chip" data-g="province">省级台</button>
-        <button class="chip" data-g="city">城市台</button>
-        <button class="chip" data-g="other">其他</button>
-      </div>
-      <select class="select" id="sortSel" title="排序方式">
-        <option value="default">默认排序</option>
-        <option value="name">按名称 A→Z</option>
-        <option value="manual">手动排序</option>
-      </select>
-      <div class="spacer"></div>
-      <button class="btn btn-ghost" id="themeBtn" title="切换白天 / 夜晚主题">🌙 夜晚</button>
-      <button class="btn btn-primary" id="addBtn">＋ 添加电视台</button>
-    </div>
+  <div class="eyebrow"><span class="dot"></span> Exported Snapshot</div>
+  <h1>全国网络广播电视台导航 · <span class="grad">离线备份</span></h1>
+  <p class="sub">导出时间：2026年12月29日 18:45（北京时间）。本文件为只读快照，内嵌完整数据备份。</p>
+  <div class="stats">
+    <div class="stat"><div class="num">38</div><div class="label">当前可见</div></div>
+    <div class="stat"><div class="num">38</div><div class="label">全部条目</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">已删除记录</div></div>
   </div>
-
-  <div id="content"></div>
-
-  <footer>
-    <button class="btn btn-ghost" id="resetBtn">恢复默认</button>
-  </footer>
-</div>
-
-<!-- ===== 添加电视台弹窗 ===== -->
-<div class="modal-mask" id="modalMask">
-  <div class="modal">
-    <h3>添加电视台</h3>
-    <div class="field">
-      <label>电视台名称 *</label>
-      <input id="fName" type="text" placeholder="例如：浙江网络广播电视台">
-    </div>
-    <div class="field">
-      <label>地区 / 简称（用于徽章首字）</label>
-      <input id="fRegion" type="text" placeholder="例如：浙江">
-    </div>
-    <div class="field">
-      <label>所属分组</label>
-      <select id="fGroup">
-        <option value="central">中央台</option>
-        <option value="province" selected>省级台</option>
-        <option value="city">城市台</option>
-        <option value="other">其他</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>直播链接 *</label>
-      <input id="fUrl" type="text" placeholder="https://…">
-    </div>
-    <div class="field">
-      <label>备注 / 状态</label>
-      <select id="fNoteType">
-        <option value="">无</option>
-        <option value="login">需登录</option>
-        <option value="offline">无信号 / 不可用</option>
-        <option value="city">省会</option>
-      </select>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" id="cancelBtn">取消</button>
-      <button class="btn btn-primary" id="saveBtn">保存</button>
-    </div>
-  </div>
-</div>
-
-<script>
-/* ===== 内置默认数据 ===== */
-const BASE = [
-  {group:"central", name:"中央广播电视总台 · CCTV-1", region:"央视", url:"https://tv.cctv.com/live/cctv1/", note:"", noteType:""},
-  {group:"central", name:"央视频", region:"央视频", url:"https://www.yangshipin.cn/tv/home?pid=600001859", note:"", noteType:""},
-
-  {group:"province", name:"安徽网络广播电视台", region:"安徽", url:"https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html", note:"不提供电脑端直播信号", noteType:"offline"},
-  {group:"province", name:"北京网络广播电视台", region:"北京", url:"https://www.btime.com/btv/btvsy_index", note:"需登录", noteType:"login"},
-  {group:"province", name:"重庆网络广播电视台", region:"重庆", url:"https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0", note:"", noteType:""},
-  {group:"province", name:"福建网络广播电视台", region:"福建", url:"https://live.fjtv.net/", note:"", noteType:""},
-  {group:"province", name:"甘肃网络广播电视台", region:"甘肃", url:"https://www.gstv.com.cn/#tv", note:"", noteType:""},
-  {group:"province", name:"广东网络广播电视台", region:"广东", url:"https://www.gdtv.cn/tvChannelDetail/43", note:"", noteType:""},
-  {group:"province", name:"广西网络广播电视台", region:"广西", url:"https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html", note:"", noteType:""},
-  {group:"province", name:"贵州网络广播电视台", region:"贵州", url:"https://www.gzstv.com/tv/ch01", note:"", noteType:""},
-  {group:"province", name:"海南网络广播电视台", region:"海南", url:"https://www.hnntv.cn/lives.html?referPage=home", note:"", noteType:""},
-  {group:"province", name:"河北网络广播电视台", region:"河北", url:"https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0", note:"", noteType:""},
-  {group:"province", name:"河南网络广播电视台", region:"河南", url:"https://static.hntv.tv/kds/#/", note:"", noteType:""},
-  {group:"province", name:"黑龙江网络广播电视台", region:"黑龙江", url:"https://www.dbw.cn/zhibodan/zhibo_dan/hljws/", note:"", noteType:""},
-  {group:"province", name:"湖北网络广播电视台", region:"湖北", url:"https://news.hbtv.com.cn/app/tv/431", note:"", noteType:""},
-  {group:"province", name:"湖南网络广播电视台", region:"湖南", url:"https://www.mgtv.com/live?lastp=ch_home&_source_=D", note:"", noteType:""},
-  {group:"province", name:"吉林网络广播电视台", region:"吉林", url:"https://www.jlntv.cn/tv?id=104", note:"", noteType:""},
-  {group:"province", name:"江苏网络广播电视台", region:"江苏", url:"https://live.jstv.com/", note:"", noteType:""},
-  {group:"province", name:"内蒙古网络广播电视台", region:"内蒙古", url:"https://www.nmtv.cn/liveTv", note:"", noteType:""},
-  {group:"province", name:"宁夏网络广播电视台", region:"宁夏", url:"https://www.nxtv.com.cn/19/19kds/dsp/", note:"无信号", noteType:"offline"},
-  {group:"province", name:"山东网络广播电视台", region:"山东", url:"https://v.iqilu.com/", note:"", noteType:""},
-  {group:"province", name:"山西网络广播电视台", region:"山西", url:"https://www.sxrtv.com/tv/index.shtml", note:"", noteType:""},
-  {group:"province", name:"陕西网络广播电视台", region:"陕西", url:"http://live.snrtv.com/star", note:"", noteType:""},
-  {group:"province", name:"上海网络广播电视台", region:"上海", url:"https://live.kankanews.com/huikan/", note:"", noteType:""},
-  {group:"province", name:"四川网络广播电视台", region:"四川", url:"https://www.sctv.com/channelLive/1016553", note:"需登录", noteType:"login"},
-  {group:"province", name:"西藏网络广播电视台", region:"西藏", url:"https://vod.vtibet.cn/h5html/html/share/index.html?l", note:"无电脑端网页", noteType:"offline"},
-  {group:"province", name:"新疆兵团网络广播电视台", region:"兵团", url:"https://www.btzx.com.cn/2024new/new_zhibo/index.shtml", note:"", noteType:""},
-  {group:"province", name:"新疆网络广播电视台", region:"新疆", url:"https://www.xjtvs.com.cn/column/tv/434", note:"", noteType:""},
-  {group:"province", name:"云南网络广播电视台", region:"云南", url:"https://www.yntv.cn/live.html", note:"", noteType:""},
-  {group:"province", name:"浙江网络广播电视台", region:"浙江", url:"https://www.cztv.com/liveTV/", note:"", noteType:""},
-
-  {group:"city", name:"福州网络广播电视台", region:"福州", url:"https://www.zohi.tv/app/tv/804", note:"省会", noteType:"city"},
-  {group:"city", name:"广州网络广播电视台", region:"广州", url:"https://www.gztv.com/#/channel", note:"省会", noteType:"city"},
-  {group:"city", name:"南宁网络广播电视台", region:"南宁", url:"https://www-n.nntv.cn/nnnews/dianshi/index.html", note:"省会", noteType:"city"},
-  {group:"city", name:"银川网络广播电视台", region:"银川", url:"https://www.ycen.com.cn/node_40091.html", note:"省会", noteType:"city"},
-  {group:"city", name:"太原网络广播电视台", region:"太原", url:"https://www.sxtygdy.com/23/23mbdszb/index.shtml", note:"省会", noteType:"city"},
-  {group:"city", name:"东莞网络广播电视台", region:"东莞", url:"https://dgrtv.sun0769.com/online/279.html", note:"", noteType:""},
-  {group:"city", name:"深圳网络广播电视台", region:"深圳", url:"https://www.sztv.com.cn/dianshi.shtml?id=24725", note:"", noteType:""},
-
-  {group:"other", name:"朝鲜中央电视台", region:"朝鲜", url:"https://koryofront.org/live-tv", note:"", noteType:""},
-];
-
-const GROUP_META = {
-  central:  {title:"中央广播电视总台", en:"National"},
-  province: {title:"省级 · 自治区 · 直辖市", en:"Provincial"},
-  city:     {title:"城市 · 省会台", en:"City"},
-  other:    {title:"其他 · 电视台", en:"Other"},
-};
-const GROUP_ORDER = ["central","province","city","other"];
-const NOTE_LABEL = {login:"需登录", offline:"无信号 / 不可用", city:"省会"};
-
-/* ===== 本地持久化 ===== */
-const LS_KEY = "tv_dir_v2";
-let store = loadStore();
-function loadStore(){
-  try{
-    const raw = localStorage.getItem(LS_KEY);
-    if(raw){ const s = JSON.parse(raw); return {custom:s.custom||[], hidden:s.hidden||[], order:s.order||[], sort:s.sort||"default"}; }
-  }catch(e){}
-  return {custom:[], hidden:[], order:[], sort:"default"};
-}
-function saveStore(){ localStorage.setItem(LS_KEY, JSON.stringify(store)); }
-
-function allSites(){
-  const base = BASE.map(s=>({...s, id:s.url}));
-  return base.concat(store.custom.map(s=>({...s, id:s.id})));
-}
-function visibleSites(){ return allSites().filter(s=>!store.hidden.includes(s.id)); }
-
-/* ===== 状态 ===== */
-let activeGroup = "all";
-let keyword = "";
-
-function badgeColor(str){
-  let h=0;
-  for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))%360;}
-  const h2=(h+40)%360;
-  return `linear-gradient(135deg,hsl(${h} 70% 52%),hsl(${h2} 65% 44%))`;
-}
-// 「其他」分组：手动归入其他的电视台
-function isOther(s){ return s.group==="other"; }
-
-/* ===== 排序 ===== */
-function sortItems(items, group){
-  const arr = items.slice();
-  if(store.sort === "name"){
-    arr.sort((a,b)=>a.name.localeCompare(b.name,"zh-CN"));
-  }else if(store.sort === "manual"){
-    const rank = {};
-    store.order.forEach((id,i)=>rank[id]=i);
-    arr.sort((a,b)=>{
-      const ra = rank[a.id] ?? Number.MAX_SAFE_INTEGER;
-      const rb = rank[b.id] ?? Number.MAX_SAFE_INTEGER;
-      return ra-rb;
-    });
-  }else{
-    // default: 内置在前，自定义在后；组内保持原顺序
-    arr.sort((a,b)=>{
-      const aCustom = a.id.startsWith("c_")?1:0;
-      const bCustom = b.id.startsWith("c_")?1:0;
-      return aCustom-bCustom;
-    });
-  }
-  return arr;
-}
-
-/* ===== 渲染 ===== */
-function render(){
-  const kw = keyword.trim().toLowerCase();
-  const vis = visibleSites().filter(s=>{
-    const gOk = activeGroup==="all" || (activeGroup==="other" ? isOther(s) : s.group===activeGroup);
-    const kOk = !kw || s.name.toLowerCase().includes(kw) || s.region.toLowerCase().includes(kw);
-    return gOk && kOk;
-  });
-
-  const total = allSites().length;
-  const cnt = g=>allSites().filter(s=>s.group===g).length;
-  document.getElementById("stats").innerHTML = `
-    <div class="stat"><div class="num">${allSites().filter(s=>!store.hidden.includes(s.id)).length}</div><div class="label">当前可见</div></div>
-    <div class="stat"><div class="num">${cnt("central")}</div><div class="label">中央台</div></div>
-    <div class="stat"><div class="num">${cnt("province")}</div><div class="label">省级台</div></div>
-    <div class="stat"><div class="num">${cnt("city")}</div><div class="label">城市台</div></div>`;
-
-  const content = document.getElementById("content");
-  if(vis.length===0){
-    content.innerHTML = `<div class="empty"><div class="big">📡</div>没有找到匹配「${keyword}」的电视台，可点击右上角「添加电视台」。</div>`;
-    return;
-  }
-
-  const groups = activeGroup==="all" ? GROUP_ORDER : [activeGroup];
-  let html = "";
-  groups.forEach(g=>{
-    const items = sortItems(g==="other" ? vis.filter(isOther) : vis.filter(s=>s.group===g), g);
-    if(items.length===0) return;
-    html += `<section class="group">
-      <div class="group-head"><h2>${GROUP_META[g].title}</h2><span class="count">${items.length} 家</span><span class="line"></span></div>
-      <div class="grid" data-group="${g}">`;
-    items.forEach((s,idx)=>{
-      const tag = s.note ? `<span class="tag ${s.noteType}">${s.note}</span>` : "";
-      const manual = store.sort==="manual";
-      html += `
-        <a class="card" draggable="${manual}" data-id="${s.id}" href="${s.url}" target="_blank" rel="noopener noreferrer">
-          <div class="badge" style="background:${badgeColor(s.region)}">${(s.region||"台").slice(0,1)}</div>
+  <section class="group"><div class="group-head"><h2>中央广播电视总台</h2><span class="count">2 家</span><span class="line"></span></div><div class="grid">
+        <a class="card" href="https://tv.cctv.com/live/cctv1/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(320 70% 52%),hsl(0 65% 44%))">央</div>
           <div class="info">
-            <div class="name">${s.name}</div>
-            <div class="meta">${tag}</div>
+            <div class="name">中央广播电视总台 · CCTV-1</div>
+            <div class="meta"></div>
+            <div class="url">https://tv.cctv.com/live/cctv1/</div>
           </div>
-          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-          <span class="ops">
-            <button type="button" class="up" title="上移" data-id="${s.id}" ${manual?"":"disabled style='opacity:.3'"}>↑</button>
-            <button type="button" class="down" title="下移" data-id="${s.id}" ${manual?"":"disabled style='opacity:.3'"}>↓</button>
-            <button type="button" class="del" title="删除" data-id="${s.id}">✕</button>
-          </span>
-        </a>`;
-    });
-    html += `</div></section>`;
-  });
-  content.innerHTML = html;
-}
-
-/* ===== 事件：筛选 / 搜索 / 排序 ===== */
-document.getElementById("chips").addEventListener("click", e=>{
-  const btn = e.target.closest(".chip"); if(!btn) return;
-  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
-  btn.classList.add("active");
-  activeGroup = btn.dataset.g; render();
-});
-document.getElementById("search").addEventListener("input", e=>{ keyword = e.target.value; render(); });
-document.getElementById("sortSel").addEventListener("change", e=>{
-  store.sort = e.target.value; saveStore(); render();
-});
-document.getElementById("sortSel").value = store.sort;
-
-/* ===== 删除 / 上下移（事件委托） ===== */
-document.getElementById("content").addEventListener("click", e=>{
-  const del = e.target.closest(".del");
-  if(del){
-    e.preventDefault();
-    const id = del.dataset.id;
-    if(confirm("确定删除这个电视台吗？（可在底部「恢复默认」还原）")){
-      if(!store.hidden.includes(id)) store.hidden.push(id);
-      saveStore(); render();
-    }
-    return;
-  }
-  const up = e.target.closest(".up");
-  if(up){ e.preventDefault(); moveItem(up.dataset.id, -1); return; }
-  const down = e.target.closest(".down");
-  if(down){ e.preventDefault(); moveItem(down.dataset.id, 1); return; }
-});
-
-function currentVisibleIds(){
-  const kw = keyword.trim().toLowerCase();
-  return visibleSites().filter(s=>{
-    const gOk = activeGroup==="all" || s.group===activeGroup;
-    const kOk = !kw || s.name.toLowerCase().includes(kw) || s.region.toLowerCase().includes(kw);
-    return gOk && kOk;
-  }).map(s=>s.id);
-}
-
-function moveItem(id, dir){
-  // 切到手动排序
-  store.sort = "manual";
-  document.getElementById("sortSel").value = "manual";
-  const list = currentVisibleIds();
-  // 同步 order：把当前可见顺序写入 order
-  syncOrderFrom(list);
-  const i = list.indexOf(id);
-  const j = i + dir;
-  if(i<0 || j<0 || j>=list.length) return;
-  [list[i], list[j]] = [list[j], list[i]];
-  syncOrderFrom(list);
-  saveStore(); render();
-}
-
-function syncOrderFrom(list){
-  // order 保留未列出的旧项在前，再写当前 list
-  const rest = store.order.filter(id=>!list.includes(id));
-  store.order = rest.concat(list);
-}
-
-/* ===== 拖拽排序 ===== */
-let dragId = null;
-document.getElementById("content").addEventListener("dragstart", e=>{
-  const card = e.target.closest(".card"); if(!card) return;
-  dragId = card.dataset.id;
-  card.classList.add("dragging");
-  e.dataTransfer.effectAllowed = "move";
-});
-document.getElementById("content").addEventListener("dragend", e=>{
-  const card = e.target.closest(".card");
-  if(card) card.classList.remove("dragging");
-  dragId = null;
-});
-document.getElementById("content").addEventListener("dragover", e=>{
-  const card = e.target.closest(".card"); if(!card || !dragId) return;
-  e.preventDefault();
-  document.querySelectorAll(".card.drag-over").forEach(c=>c.classList.remove("drag-over"));
-  card.classList.add("drag-over");
-});
-document.getElementById("content").addEventListener("drop", e=>{
-  const card = e.target.closest(".card"); if(!card || !dragId) return;
-  e.preventDefault();
-  card.classList.remove("drag-over");
-  store.sort = "manual";
-  document.getElementById("sortSel").value = "manual";
-  const list = currentVisibleIds();
-  const from = list.indexOf(dragId);
-  const to = list.indexOf(card.dataset.id);
-  if(from>=0 && to>=0 && from!==to){
-    list.splice(from,1);
-    list.splice(to,0,dragId);
-    syncOrderFrom(list);
-    saveStore();
-  }
-  render();
-});
-
-/* ===== 添加频道 ===== */
-const mask = document.getElementById("modalMask");
-document.getElementById("addBtn").addEventListener("click", ()=>{ mask.classList.add("show"); document.getElementById("fName").focus(); });
-document.getElementById("cancelBtn").addEventListener("click", ()=>mask.classList.remove("show"));
-mask.addEventListener("click", e=>{ if(e.target===mask) mask.classList.remove("show"); });
-
-document.getElementById("saveBtn").addEventListener("click", ()=>{
-  const name = document.getElementById("fName").value.trim();
-  const region = document.getElementById("fRegion").value.trim() || name.slice(0,1);
-  const group = document.getElementById("fGroup").value;
-  let url = document.getElementById("fUrl").value.trim();
-  const noteType = document.getElementById("fNoteType").value;
-  if(!name || !url){ alert("请填写电视台名称和直播链接"); return; }
-  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
-  const id = "c_" + Date.now();
-  store.custom.push({id, group, name, region, url, note:NOTE_LABEL[noteType]||"", noteType});
-  // 新频道进入手动 order 尾部
-  store.order.push(id);
-  saveStore();
-  mask.classList.remove("show");
-  ["fName","fRegion","fUrl"].forEach(k=>document.getElementById(k).value="");
-  document.getElementById("fNoteType").value="";
-  render();
-});
-
-/* ===== 恢复默认 ===== */
-document.getElementById("resetBtn").addEventListener("click", ()=>{
-  if(confirm("将清空本机的自定义电视台、删除记录与排序，恢复到默认书签列表。")){
-    localStorage.removeItem(LS_KEY);
-    store = loadStore();
-    document.getElementById("sortSel").value = store.sort;
-    render();
-  }
-});
-
-/* ===== 昼夜主题切换 ===== */
-const themeBtn = document.getElementById("themeBtn");
-function syncThemeBtn(){
-  const t = document.documentElement.dataset.theme;
-  themeBtn.textContent = t==="light" ? "☀️ 白天" : "🌙 夜晚";
-}
-themeBtn.addEventListener("click", ()=>{
-  const cur = document.documentElement.dataset.theme;
-  const next = cur==="light" ? "dark" : "light";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("tv_dir_theme", next);
-  syncThemeBtn();
-});
-syncThemeBtn();
-
-/* ===== 北京时间时钟 ===== */
-const tz = "Asia/Shanghai";
-function tick(){
-  const now = new Date();
-  const fmtTime = new Intl.DateTimeFormat("zh-CN",{timeZone:tz,hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  const fmtDate = new Intl.DateTimeFormat("zh-CN",{timeZone:tz,year:"numeric",month:"long",day:"numeric",weekday:"long"});
-  const parts = fmtTime.formatToParts(now);
-  const get = t=>parts.find(p=>p.type===t)?.value||"--";
-  document.getElementById("clockTime").innerHTML = `${get("hour")}:${get("minute")}<span class="sec">${get("second")}</span>`;
-  document.getElementById("clockDate").textContent = fmtDate.format(now);
-}
-tick(); setInterval(tick, 1000);
-
-render();
-</script>
+        </a>
+        <a class="card" href="https://www.yangshipin.cn/tv/home?pid=600001859" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(17 70% 52%),hsl(57 65% 44%))">央</div>
+          <div class="info">
+            <div class="name">央视频</div>
+            <div class="meta"></div>
+            <div class="url">https://www.yangshipin.cn/tv/home?pid=600001859</div>
+          </div>
+        </a></div></section><section class="group"><div class="group-head"><h2>省级 · 自治区 · 直辖市</h2><span class="count">28 家</span><span class="line"></span></div><div class="grid">
+        <a class="card" href="https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(332 70% 52%),hsl(12 65% 44%))">安</div>
+          <div class="info">
+            <div class="name">安徽网络广播电视台</div>
+            <div class="meta"><span class="tag offline">不提供电脑端直播信号</span></div>
+            <div class="url">https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.btime.com/btv/btvsy_index" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(221 70% 52%),hsl(261 65% 44%))">北</div>
+          <div class="info">
+            <div class="name">北京网络广播电视台</div>
+            <div class="meta"><span class="tag login">需登录</span></div>
+            <div class="url">https://www.btime.com/btv/btvsy_index</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(113 70% 52%),hsl(153 65% 44%))">重</div>
+          <div class="info">
+            <div class="name">重庆网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0</div>
+          </div>
+        </a>
+        <a class="card" href="https://live.fjtv.net/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(83 70% 52%),hsl(123 65% 44%))">福</div>
+          <div class="info">
+            <div class="name">福建网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://live.fjtv.net/</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.gstv.com.cn/#tv" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(235 70% 52%),hsl(275 65% 44%))">甘</div>
+          <div class="info">
+            <div class="name">甘肃网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.gstv.com.cn/#tv</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.gdtv.cn/tvChannelDetail/43" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(237 70% 52%),hsl(277 65% 44%))">广</div>
+          <div class="info">
+            <div class="name">广东网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.gdtv.cn/tvChannelDetail/43</div>
+          </div>
+        </a>
+        <a class="card" href="https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(320 70% 52%),hsl(0 65% 44%))">广</div>
+          <div class="info">
+            <div class="name">广西网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.gzstv.com/tv/ch01" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(209 70% 52%),hsl(249 65% 44%))">贵</div>
+          <div class="info">
+            <div class="name">贵州网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.gzstv.com/tv/ch01</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.hnntv.cn/lives.html?referPage=home" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(128 70% 52%),hsl(168 65% 44%))">海</div>
+          <div class="info">
+            <div class="name">海南网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.hnntv.cn/lives.html?referPage=home</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(108 70% 52%),hsl(148 65% 44%))">河</div>
+          <div class="info">
+            <div class="name">河北网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0</div>
+          </div>
+        </a>
+        <a class="card" href="https://static.hntv.tv/kds/#/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(172 70% 52%),hsl(212 65% 44%))">河</div>
+          <div class="info">
+            <div class="name">河南网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://static.hntv.tv/kds/#/</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.dbw.cn/zhibodan/zhibo_dan/hljws/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(327 70% 52%),hsl(7 65% 44%))">黑</div>
+          <div class="info">
+            <div class="name">黑龙江网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.dbw.cn/zhibodan/zhibo_dan/hljws/</div>
+          </div>
+        </a>
+        <a class="card" href="https://news.hbtv.com.cn/app/tv/431" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(137 70% 52%),hsl(177 65% 44%))">湖</div>
+          <div class="info">
+            <div class="name">湖北网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://news.hbtv.com.cn/app/tv/431</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(201 70% 52%),hsl(241 65% 44%))">湖</div>
+          <div class="info">
+            <div class="name">湖南网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.jlntv.cn/tv?id=104" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(62 70% 52%),hsl(102 65% 44%))">吉</div>
+          <div class="info">
+            <div class="name">吉林网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.jlntv.cn/tv?id=104</div>
+          </div>
+        </a>
+        <a class="card" href="https://live.jstv.com/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(0 70% 52%),hsl(40 65% 44%))">江</div>
+          <div class="info">
+            <div class="name">江苏网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://live.jstv.com/</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.nmtv.cn/liveTv" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(120 70% 52%),hsl(160 65% 44%))">内</div>
+          <div class="info">
+            <div class="name">内蒙古网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.nmtv.cn/liveTv</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.nxtv.com.cn/19/19kds/dsp/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(174 70% 52%),hsl(214 65% 44%))">宁</div>
+          <div class="info">
+            <div class="name">宁夏网络广播电视台</div>
+            <div class="meta"><span class="tag offline">无信号</span></div>
+            <div class="url">https://www.nxtv.com.cn/19/19kds/dsp/</div>
+          </div>
+        </a>
+        <a class="card" href="https://v.iqilu.com/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(131 70% 52%),hsl(171 65% 44%))">山</div>
+          <div class="info">
+            <div class="name">山东网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://v.iqilu.com/</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.sxrtv.com/tv/index.shtml" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(214 70% 52%),hsl(254 65% 44%))">山</div>
+          <div class="info">
+            <div class="name">山西网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.sxrtv.com/tv/index.shtml</div>
+          </div>
+        </a>
+        <a class="card" href="http://live.snrtv.com/star" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(274 70% 52%),hsl(314 65% 44%))">陕</div>
+          <div class="info">
+            <div class="name">陕西网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">http://live.snrtv.com/star</div>
+          </div>
+        </a>
+        <a class="card" href="https://live.kankanews.com/huikan/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(61 70% 52%),hsl(101 65% 44%))">上</div>
+          <div class="info">
+            <div class="name">上海网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://live.kankanews.com/huikan/</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.sctv.com/channelLive/1016553" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(154 70% 52%),hsl(194 65% 44%))">四</div>
+          <div class="info">
+            <div class="name">四川网络广播电视台</div>
+            <div class="meta"><span class="tag login">需登录</span></div>
+            <div class="url">https://www.sctv.com/channelLive/1016553</div>
+          </div>
+        </a>
+        <a class="card" href="https://vod.vtibet.cn/h5html/html/share/index.html?l" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(64 70% 52%),hsl(104 65% 44%))">西</div>
+          <div class="info">
+            <div class="name">西藏网络广播电视台</div>
+            <div class="meta"><span class="tag offline">无电脑端网页</span></div>
+            <div class="url">https://vod.vtibet.cn/h5html/html/share/index.html?l</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.btzx.com.cn/2024new/new_zhibo/index.shtml" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(165 70% 52%),hsl(205 65% 44%))">兵</div>
+          <div class="info">
+            <div class="name">新疆兵团网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.btzx.com.cn/2024new/new_zhibo/index.shtml</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.xjtvs.com.cn/column/tv/434" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(78 70% 52%),hsl(118 65% 44%))">新</div>
+          <div class="info">
+            <div class="name">新疆网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.xjtvs.com.cn/column/tv/434</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.yntv.cn/live.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(78 70% 52%),hsl(118 65% 44%))">云</div>
+          <div class="info">
+            <div class="name">云南网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.yntv.cn/live.html</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.cztv.com/liveTV/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(206 70% 52%),hsl(246 65% 44%))">浙</div>
+          <div class="info">
+            <div class="name">浙江网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.cztv.com/liveTV/</div>
+          </div>
+        </a></div></section><section class="group"><div class="group-head"><h2>城市 · 省会台</h2><span class="count">7 家</span><span class="line"></span></div><div class="grid">
+        <a class="card" href="https://www.zohi.tv/app/tv/804" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(159 70% 52%),hsl(199 65% 44%))">福</div>
+          <div class="info">
+            <div class="name">福州网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+            <div class="url">https://www.zohi.tv/app/tv/804</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.gztv.com/#/channel" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(311 70% 52%),hsl(351 65% 44%))">广</div>
+          <div class="info">
+            <div class="name">广州网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+            <div class="url">https://www.gztv.com/#/channel</div>
+          </div>
+        </a>
+        <a class="card" href="https://www-n.nntv.cn/nnnews/dianshi/index.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(90 70% 52%),hsl(130 65% 44%))">南</div>
+          <div class="info">
+            <div class="name">南宁网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+            <div class="url">https://www-n.nntv.cn/nnnews/dianshi/index.html</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.ycen.com.cn/node_40091.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(183 70% 52%),hsl(223 65% 44%))">银</div>
+          <div class="info">
+            <div class="name">银川网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+            <div class="url">https://www.ycen.com.cn/node_40091.html</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.sxtygdy.com/23/23mbdszb/index.shtml" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(13 70% 52%),hsl(53 65% 44%))">太</div>
+          <div class="info">
+            <div class="name">太原网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+            <div class="url">https://www.sxtygdy.com/23/23mbdszb/index.shtml</div>
+          </div>
+        </a>
+        <a class="card" href="https://dgrtv.sun0769.com/online/279.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(170 70% 52%),hsl(210 65% 44%))">东</div>
+          <div class="info">
+            <div class="name">东莞网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://dgrtv.sun0769.com/online/279.html</div>
+          </div>
+        </a>
+        <a class="card" href="https://www.sztv.com.cn/dianshi.shtml?id=24725" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(218 70% 52%),hsl(258 65% 44%))">深</div>
+          <div class="info">
+            <div class="name">深圳网络广播电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://www.sztv.com.cn/dianshi.shtml?id=24725</div>
+          </div>
+        </a></div></section><section class="group"><div class="group-head"><h2>其他 · 电视台</h2><span class="count">1 家</span><span class="line"></span></div><div class="grid">
+        <a class="card" href="https://koryofront.org/live-tv" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(159 70% 52%),hsl(199 65% 44%))">朝</div>
+          <div class="info">
+            <div class="name">朝鲜中央电视台</div>
+            <div class="meta"></div>
+            <div class="url">https://koryofront.org/live-tv</div>
+          </div>
+        </a></div></section>
+  
+  <footer>由「全国网络广播电视台导航」页面一键导出；完整原始数据见本文件末尾 <code>snapshot-data</code> 脚本块。</footer>
+</div>
+<script id="snapshot-data" type="application/json">{"exportedAt":"2026-12-29T10:45:17.465Z","title":"全国网络广播电视台导航","sort":"default","order":[],"count":{"total":38,"visible":38,"hidden":0},"sites":[{"id":"https://tv.cctv.com/live/cctv1/","group":"central","name":"中央广播电视总台 · CCTV-1","region":"央视","url":"https://tv.cctv.com/live/cctv1/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.yangshipin.cn/tv/home?pid=600001859","group":"central","name":"央视频","region":"央视频","url":"https://www.yangshipin.cn/tv/home?pid=600001859","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html","group":"province","name":"安徽网络广播电视台","region":"安徽","url":"https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html","note":"不提供电脑端直播信号","noteType":"offline","hidden":false,"custom":false},{"id":"https://www.btime.com/btv/btvsy_index","group":"province","name":"北京网络广播电视台","region":"北京","url":"https://www.btime.com/btv/btvsy_index","note":"需登录","noteType":"login","hidden":false,"custom":false},{"id":"https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0","group":"province","name":"重庆网络广播电视台","region":"重庆","url":"https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://live.fjtv.net/","group":"province","name":"福建网络广播电视台","region":"福建","url":"https://live.fjtv.net/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.gstv.com.cn/#tv","group":"province","name":"甘肃网络广播电视台","region":"甘肃","url":"https://www.gstv.com.cn/#tv","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.gdtv.cn/tvChannelDetail/43","group":"province","name":"广东网络广播电视台","region":"广东","url":"https://www.gdtv.cn/tvChannelDetail/43","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html","group":"province","name":"广西网络广播电视台","region":"广西","url":"https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.gzstv.com/tv/ch01","group":"province","name":"贵州网络广播电视台","region":"贵州","url":"https://www.gzstv.com/tv/ch01","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.hnntv.cn/lives.html?referPage=home","group":"province","name":"海南网络广播电视台","region":"海南","url":"https://www.hnntv.cn/lives.html?referPage=home","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0","group":"province","name":"河北网络广播电视台","region":"河北","url":"https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://static.hntv.tv/kds/#/","group":"province","name":"河南网络广播电视台","region":"河南","url":"https://static.hntv.tv/kds/#/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.dbw.cn/zhibodan/zhibo_dan/hljws/","group":"province","name":"黑龙江网络广播电视台","region":"黑龙江","url":"https://www.dbw.cn/zhibodan/zhibo_dan/hljws/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://news.hbtv.com.cn/app/tv/431","group":"province","name":"湖北网络广播电视台","region":"湖北","url":"https://news.hbtv.com.cn/app/tv/431","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.mgtv.com/live?lastp=ch_home&_source_=D","group":"province","name":"湖南网络广播电视台","region":"湖南","url":"https://www.mgtv.com/live?lastp=ch_home&_source_=D","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.jlntv.cn/tv?id=104","group":"province","name":"吉林网络广播电视台","region":"吉林","url":"https://www.jlntv.cn/tv?id=104","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://live.jstv.com/","group":"province","name":"江苏网络广播电视台","region":"江苏","url":"https://live.jstv.com/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.nmtv.cn/liveTv","group":"province","name":"内蒙古网络广播电视台","region":"内蒙古","url":"https://www.nmtv.cn/liveTv","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.nxtv.com.cn/19/19kds/dsp/","group":"province","name":"宁夏网络广播电视台","region":"宁夏","url":"https://www.nxtv.com.cn/19/19kds/dsp/","note":"无信号","noteType":"offline","hidden":false,"custom":false},{"id":"https://v.iqilu.com/","group":"province","name":"山东网络广播电视台","region":"山东","url":"https://v.iqilu.com/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.sxrtv.com/tv/index.shtml","group":"province","name":"山西网络广播电视台","region":"山西","url":"https://www.sxrtv.com/tv/index.shtml","note":"","noteType":"","hidden":false,"custom":false},{"id":"http://live.snrtv.com/star","group":"province","name":"陕西网络广播电视台","region":"陕西","url":"http://live.snrtv.com/star","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://live.kankanews.com/huikan/","group":"province","name":"上海网络广播电视台","region":"上海","url":"https://live.kankanews.com/huikan/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.sctv.com/channelLive/1016553","group":"province","name":"四川网络广播电视台","region":"四川","url":"https://www.sctv.com/channelLive/1016553","note":"需登录","noteType":"login","hidden":false,"custom":false},{"id":"https://vod.vtibet.cn/h5html/html/share/index.html?l","group":"province","name":"西藏网络广播电视台","region":"西藏","url":"https://vod.vtibet.cn/h5html/html/share/index.html?l","note":"无电脑端网页","noteType":"offline","hidden":false,"custom":false},{"id":"https://www.btzx.com.cn/2024new/new_zhibo/index.shtml","group":"province","name":"新疆兵团网络广播电视台","region":"兵团","url":"https://www.btzx.com.cn/2024new/new_zhibo/index.shtml","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.xjtvs.com.cn/column/tv/434","group":"province","name":"新疆网络广播电视台","region":"新疆","url":"https://www.xjtvs.com.cn/column/tv/434","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.yntv.cn/live.html","group":"province","name":"云南网络广播电视台","region":"云南","url":"https://www.yntv.cn/live.html","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.cztv.com/liveTV/","group":"province","name":"浙江网络广播电视台","region":"浙江","url":"https://www.cztv.com/liveTV/","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.zohi.tv/app/tv/804","group":"city","name":"福州网络广播电视台","region":"福州","url":"https://www.zohi.tv/app/tv/804","note":"省会","noteType":"city","hidden":false,"custom":false},{"id":"https://www.gztv.com/#/channel","group":"city","name":"广州网络广播电视台","region":"广州","url":"https://www.gztv.com/#/channel","note":"省会","noteType":"city","hidden":false,"custom":false},{"id":"https://www-n.nntv.cn/nnnews/dianshi/index.html","group":"city","name":"南宁网络广播电视台","region":"南宁","url":"https://www-n.nntv.cn/nnnews/dianshi/index.html","note":"省会","noteType":"city","hidden":false,"custom":false},{"id":"https://www.ycen.com.cn/node_40091.html","group":"city","name":"银川网络广播电视台","region":"银川","url":"https://www.ycen.com.cn/node_40091.html","note":"省会","noteType":"city","hidden":false,"custom":false},{"id":"https://www.sxtygdy.com/23/23mbdszb/index.shtml","group":"city","name":"太原网络广播电视台","region":"太原","url":"https://www.sxtygdy.com/23/23mbdszb/index.shtml","note":"省会","noteType":"city","hidden":false,"custom":false},{"id":"https://dgrtv.sun0769.com/online/279.html","group":"city","name":"东莞网络广播电视台","region":"东莞","url":"https://dgrtv.sun0769.com/online/279.html","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://www.sztv.com.cn/dianshi.shtml?id=24725","group":"city","name":"深圳网络广播电视台","region":"深圳","url":"https://www.sztv.com.cn/dianshi.shtml?id=24725","note":"","noteType":"","hidden":false,"custom":false},{"id":"https://koryofront.org/live-tv","group":"other","name":"朝鲜中央电视台","region":"朝鲜","url":"https://koryofront.org/live-tv","note":"","noteType":"","hidden":false,"custom":false}]}</script>
 </body>
 </html>

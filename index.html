@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" data-theme="light"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全国网络广播电视台导航</title>
@@ -167,7 +166,7 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
-</head>
+<script id="embedded-store" type="application/json">{"custom":[{"id":"c_1798642412286","group":"other","name":"蒙古国电视台","region":"蒙","url":"https://www.mnb.mn/live","note":"","noteType":""},{"id":"c_1798642499662","group":"other","name":"孟加拉国电视台","region":"孟","url":"https://www.btvlive.gov.bd/","note":"","noteType":""}],"hidden":[],"order":["c_1798642412286","c_1798642499662"],"sort":"default","exportedAt":"2026-12-30T14:55:04.349Z"}</script><script id="embedded-store" type="application/json">{"custom":[{"id":"c_1798642412286","group":"other","name":"蒙古国电视台","region":"蒙","url":"https://www.mnb.mn/live","note":"","noteType":""},{"id":"c_1798642499662","group":"other","name":"孟加拉国电视台","region":"孟","url":"https://www.btvlive.gov.bd/","note":"","noteType":""}],"hidden":[],"order":["c_1798642412286","c_1798642499662"],"sort":"default","exportedAt":"2026-12-30T14:55:27.101Z"}</script></head>
 <body>
 <div class="wrap">
 
@@ -177,15 +176,19 @@
         <div class="eyebrow"><span class="dot"></span> Live TV Directory</div>
         <h1>全国<span class="grad">网络广播电视台</span>导航</h1>
         <p class="sub">数据来源：电视台相关官方网页。</p>
-        <div class="stats" id="stats"></div>
+        <div class="stats" id="stats">
+    <div class="stat"><div class="num">40</div><div class="label">当前可见</div></div>
+    <div class="stat"><div class="num">2</div><div class="label">中央台</div></div>
+    <div class="stat"><div class="num">28</div><div class="label">省级台</div></div>
+    <div class="stat"><div class="num">7</div><div class="label">城市台</div></div></div>
       </div>
 
       <aside class="clock-card">
         <div class="clock-top">
           <span class="clock-tz">北京时间 · UTC+8</span>
         </div>
-        <div class="clock-time" id="clockTime">--:--<span class="sec">--</span></div>
-        <div class="clock-date" id="clockDate">--</div>
+        <div class="clock-time" id="clockTime">22:55<span class="sec">26</span></div>
+        <div class="clock-date" id="clockDate">2026年12月30日星期三</div>
       </aside>
     </div>
   </header>
@@ -193,7 +196,7 @@
   <div class="toolbar">
     <div class="toolbar-inner">
       <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <input id="search" type="text" placeholder="搜索电视台名称 / 省份…">
       </div>
       <div class="chips" id="chips">
@@ -201,7 +204,7 @@
         <button class="chip" data-g="central">中央台</button>
         <button class="chip" data-g="province">省级台</button>
         <button class="chip" data-g="city">城市台</button>
-        <button class="chip" data-g="other">其他</button>
+        <button class="chip" data-g="other">境外</button>
       </div>
       <select class="select" id="sortSel" title="排序方式">
         <option value="default">默认排序</option>
@@ -209,13 +212,541 @@
         <option value="manual">手动排序</option>
       </select>
       <div class="spacer"></div>
-      <button class="btn btn-ghost" id="exportBtn" title="导出包含当前全部数据（含自定义、备注、已删除记录与排序）的 HTML 备份文件">⬇️ 导出 HTML</button>
-      <button class="btn btn-ghost" id="themeBtn" title="切换白天 / 夜晚主题">🌙 夜晚</button>
+      <button class="btn btn-ghost" id="exportBtn" title="导出包含当前全部数据（含自定义、备注、已删除记录与排序）的完整网页 HTML，功能与当前页面一致，可直接替换仓库 index.html">⬇️ 导出 HTML</button>
+      <button class="btn btn-ghost" id="themeBtn" title="切换白天 / 夜晚主题">☀️ 白天</button>
       <button class="btn btn-primary" id="addBtn">＋ 添加电视台</button>
     </div>
   </div>
 
-  <div id="content"></div>
+  <div id="content"><section class="group">
+      <div class="group-head"><h2>中央广播电视总台</h2><span class="count">2 家</span><span class="line"></span></div>
+      <div class="grid" data-group="central">
+        <a class="card" draggable="false" data-id="https://tv.cctv.com/live/cctv1/" href="https://tv.cctv.com/live/cctv1/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(320 70% 52%),hsl(0 65% 44%))">央</div>
+          <div class="info">
+            <div class="name">中央广播电视总台 · CCTV-1</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://tv.cctv.com/live/cctv1/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://tv.cctv.com/live/cctv1/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://tv.cctv.com/live/cctv1/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.yangshipin.cn/tv/home?pid=600001859" href="https://www.yangshipin.cn/tv/home?pid=600001859" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(17 70% 52%),hsl(57 65% 44%))">央</div>
+          <div class="info">
+            <div class="name">央视频</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.yangshipin.cn/tv/home?pid=600001859" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.yangshipin.cn/tv/home?pid=600001859" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.yangshipin.cn/tv/home?pid=600001859">✕</button>
+          </span>
+        </a></div></section><section class="group">
+      <div class="group-head"><h2>省级 · 自治区 · 直辖市</h2><span class="count">28 家</span><span class="line"></span></div>
+      <div class="grid" data-group="province">
+        <a class="card" draggable="false" data-id="https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html" href="https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(332 70% 52%),hsl(12 65% 44%))">安</div>
+          <div class="info">
+            <div class="name">安徽网络广播电视台</div>
+            <div class="meta"><span class="tag offline">不提供电脑端直播信号</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.ahrtv.cn/news/zlk/2026/08/31/C3ONSRwrXjFzNSMS.html">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.btime.com/btv/btvsy_index" href="https://www.btime.com/btv/btvsy_index" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(221 70% 52%),hsl(261 65% 44%))">北</div>
+          <div class="info">
+            <div class="name">北京网络广播电视台</div>
+            <div class="meta"><span class="tag login">需登录</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.btime.com/btv/btvsy_index" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.btime.com/btv/btvsy_index" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.btime.com/btv/btvsy_index">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0" href="https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(113 70% 52%),hsl(153 65% 44%))">重</div>
+          <div class="info">
+            <div class="name">重庆网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://live.fjtv.net/" href="https://live.fjtv.net/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(83 70% 52%),hsl(123 65% 44%))">福</div>
+          <div class="info">
+            <div class="name">福建网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://live.fjtv.net/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://live.fjtv.net/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://live.fjtv.net/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.gstv.com.cn/#tv" href="https://www.gstv.com.cn/#tv" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(235 70% 52%),hsl(275 65% 44%))">甘</div>
+          <div class="info">
+            <div class="name">甘肃网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.gstv.com.cn/#tv" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.gstv.com.cn/#tv" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.gstv.com.cn/#tv">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.gdtv.cn/tvChannelDetail/43" href="https://www.gdtv.cn/tvChannelDetail/43" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(237 70% 52%),hsl(277 65% 44%))">广</div>
+          <div class="info">
+            <div class="name">广东网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.gdtv.cn/tvChannelDetail/43" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.gdtv.cn/tvChannelDetail/43" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.gdtv.cn/tvChannelDetail/43">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html" href="https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(320 70% 52%),hsl(0 65% 44%))">广</div>
+          <div class="info">
+            <div class="name">广西网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.gzstv.com/tv/ch01" href="https://www.gzstv.com/tv/ch01" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(209 70% 52%),hsl(249 65% 44%))">贵</div>
+          <div class="info">
+            <div class="name">贵州网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.gzstv.com/tv/ch01" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.gzstv.com/tv/ch01" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.gzstv.com/tv/ch01">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.hnntv.cn/lives.html?referPage=home" href="https://www.hnntv.cn/lives.html?referPage=home" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(128 70% 52%),hsl(168 65% 44%))">海</div>
+          <div class="info">
+            <div class="name">海南网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.hnntv.cn/lives.html?referPage=home" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.hnntv.cn/lives.html?referPage=home" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.hnntv.cn/lives.html?referPage=home">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0" href="https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(108 70% 52%),hsl(148 65% 44%))">河</div>
+          <div class="info">
+            <div class="name">河北网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://static.hntv.tv/kds/#/" href="https://static.hntv.tv/kds/#/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(172 70% 52%),hsl(212 65% 44%))">河</div>
+          <div class="info">
+            <div class="name">河南网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://static.hntv.tv/kds/#/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://static.hntv.tv/kds/#/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://static.hntv.tv/kds/#/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.dbw.cn/zhibodan/zhibo_dan/hljws/" href="https://www.dbw.cn/zhibodan/zhibo_dan/hljws/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(327 70% 52%),hsl(7 65% 44%))">黑</div>
+          <div class="info">
+            <div class="name">黑龙江网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.dbw.cn/zhibodan/zhibo_dan/hljws/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.dbw.cn/zhibodan/zhibo_dan/hljws/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.dbw.cn/zhibodan/zhibo_dan/hljws/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://news.hbtv.com.cn/app/tv/431" href="https://news.hbtv.com.cn/app/tv/431" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(137 70% 52%),hsl(177 65% 44%))">湖</div>
+          <div class="info">
+            <div class="name">湖北网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://news.hbtv.com.cn/app/tv/431" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://news.hbtv.com.cn/app/tv/431" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://news.hbtv.com.cn/app/tv/431">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D" href="https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(201 70% 52%),hsl(241 65% 44%))">湖</div>
+          <div class="info">
+            <div class="name">湖南网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.mgtv.com/live?lastp=ch_home&amp;_source_=D">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.jlntv.cn/tv?id=104" href="https://www.jlntv.cn/tv?id=104" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(62 70% 52%),hsl(102 65% 44%))">吉</div>
+          <div class="info">
+            <div class="name">吉林网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.jlntv.cn/tv?id=104" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.jlntv.cn/tv?id=104" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.jlntv.cn/tv?id=104">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://live.jstv.com/" href="https://live.jstv.com/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(0 70% 52%),hsl(40 65% 44%))">江</div>
+          <div class="info">
+            <div class="name">江苏网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://live.jstv.com/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://live.jstv.com/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://live.jstv.com/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.nmtv.cn/liveTv" href="https://www.nmtv.cn/liveTv" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(120 70% 52%),hsl(160 65% 44%))">内</div>
+          <div class="info">
+            <div class="name">内蒙古网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.nmtv.cn/liveTv" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.nmtv.cn/liveTv" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.nmtv.cn/liveTv">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.nxtv.com.cn/19/19kds/dsp/" href="https://www.nxtv.com.cn/19/19kds/dsp/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(174 70% 52%),hsl(214 65% 44%))">宁</div>
+          <div class="info">
+            <div class="name">宁夏网络广播电视台</div>
+            <div class="meta"><span class="tag offline">无信号</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.nxtv.com.cn/19/19kds/dsp/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.nxtv.com.cn/19/19kds/dsp/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.nxtv.com.cn/19/19kds/dsp/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://v.iqilu.com/" href="https://v.iqilu.com/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(131 70% 52%),hsl(171 65% 44%))">山</div>
+          <div class="info">
+            <div class="name">山东网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://v.iqilu.com/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://v.iqilu.com/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://v.iqilu.com/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.sxrtv.com/tv/index.shtml" href="https://www.sxrtv.com/tv/index.shtml" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(214 70% 52%),hsl(254 65% 44%))">山</div>
+          <div class="info">
+            <div class="name">山西网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.sxrtv.com/tv/index.shtml" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.sxrtv.com/tv/index.shtml" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.sxrtv.com/tv/index.shtml">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="http://live.snrtv.com/star" href="http://live.snrtv.com/star" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(274 70% 52%),hsl(314 65% 44%))">陕</div>
+          <div class="info">
+            <div class="name">陕西网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="http://live.snrtv.com/star" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="http://live.snrtv.com/star" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="http://live.snrtv.com/star">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://live.kankanews.com/huikan/" href="https://live.kankanews.com/huikan/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(61 70% 52%),hsl(101 65% 44%))">上</div>
+          <div class="info">
+            <div class="name">上海网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://live.kankanews.com/huikan/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://live.kankanews.com/huikan/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://live.kankanews.com/huikan/">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.sctv.com/channelLive/1016553" href="https://www.sctv.com/channelLive/1016553" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(154 70% 52%),hsl(194 65% 44%))">四</div>
+          <div class="info">
+            <div class="name">四川网络广播电视台</div>
+            <div class="meta"><span class="tag login">需登录</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.sctv.com/channelLive/1016553" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.sctv.com/channelLive/1016553" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.sctv.com/channelLive/1016553">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://vod.vtibet.cn/h5html/html/share/index.html?l" href="https://vod.vtibet.cn/h5html/html/share/index.html?l" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(64 70% 52%),hsl(104 65% 44%))">西</div>
+          <div class="info">
+            <div class="name">西藏网络广播电视台</div>
+            <div class="meta"><span class="tag offline">无电脑端网页</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://vod.vtibet.cn/h5html/html/share/index.html?l" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://vod.vtibet.cn/h5html/html/share/index.html?l" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://vod.vtibet.cn/h5html/html/share/index.html?l">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.btzx.com.cn/2024new/new_zhibo/index.shtml" href="https://www.btzx.com.cn/2024new/new_zhibo/index.shtml" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(165 70% 52%),hsl(205 65% 44%))">兵</div>
+          <div class="info">
+            <div class="name">新疆兵团网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.btzx.com.cn/2024new/new_zhibo/index.shtml" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.btzx.com.cn/2024new/new_zhibo/index.shtml" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.btzx.com.cn/2024new/new_zhibo/index.shtml">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.xjtvs.com.cn/column/tv/434" href="https://www.xjtvs.com.cn/column/tv/434" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(78 70% 52%),hsl(118 65% 44%))">新</div>
+          <div class="info">
+            <div class="name">新疆网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.xjtvs.com.cn/column/tv/434" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.xjtvs.com.cn/column/tv/434" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.xjtvs.com.cn/column/tv/434">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.yntv.cn/live.html" href="https://www.yntv.cn/live.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(78 70% 52%),hsl(118 65% 44%))">云</div>
+          <div class="info">
+            <div class="name">云南网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.yntv.cn/live.html" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.yntv.cn/live.html" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.yntv.cn/live.html">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.cztv.com/liveTV/" href="https://www.cztv.com/liveTV/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(206 70% 52%),hsl(246 65% 44%))">浙</div>
+          <div class="info">
+            <div class="name">浙江网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.cztv.com/liveTV/" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.cztv.com/liveTV/" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.cztv.com/liveTV/">✕</button>
+          </span>
+        </a></div></section><section class="group">
+      <div class="group-head"><h2>城市 · 省会台</h2><span class="count">7 家</span><span class="line"></span></div>
+      <div class="grid" data-group="city">
+        <a class="card" draggable="false" data-id="https://www.zohi.tv/app/tv/804" href="https://www.zohi.tv/app/tv/804" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(159 70% 52%),hsl(199 65% 44%))">福</div>
+          <div class="info">
+            <div class="name">福州网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.zohi.tv/app/tv/804" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.zohi.tv/app/tv/804" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.zohi.tv/app/tv/804">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.gztv.com/#/channel" href="https://www.gztv.com/#/channel" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(311 70% 52%),hsl(351 65% 44%))">广</div>
+          <div class="info">
+            <div class="name">广州网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.gztv.com/#/channel" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.gztv.com/#/channel" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.gztv.com/#/channel">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www-n.nntv.cn/nnnews/dianshi/index.html" href="https://www-n.nntv.cn/nnnews/dianshi/index.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(90 70% 52%),hsl(130 65% 44%))">南</div>
+          <div class="info">
+            <div class="name">南宁网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www-n.nntv.cn/nnnews/dianshi/index.html" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www-n.nntv.cn/nnnews/dianshi/index.html" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www-n.nntv.cn/nnnews/dianshi/index.html">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.ycen.com.cn/node_40091.html" href="https://www.ycen.com.cn/node_40091.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(183 70% 52%),hsl(223 65% 44%))">银</div>
+          <div class="info">
+            <div class="name">银川网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.ycen.com.cn/node_40091.html" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.ycen.com.cn/node_40091.html" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.ycen.com.cn/node_40091.html">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.sxtygdy.com/23/23mbdszb/index.shtml" href="https://www.sxtygdy.com/23/23mbdszb/index.shtml" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(13 70% 52%),hsl(53 65% 44%))">太</div>
+          <div class="info">
+            <div class="name">太原网络广播电视台</div>
+            <div class="meta"><span class="tag city">省会</span></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.sxtygdy.com/23/23mbdszb/index.shtml" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.sxtygdy.com/23/23mbdszb/index.shtml" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.sxtygdy.com/23/23mbdszb/index.shtml">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://dgrtv.sun0769.com/online/279.html" href="https://dgrtv.sun0769.com/online/279.html" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(170 70% 52%),hsl(210 65% 44%))">东</div>
+          <div class="info">
+            <div class="name">东莞网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://dgrtv.sun0769.com/online/279.html" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://dgrtv.sun0769.com/online/279.html" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://dgrtv.sun0769.com/online/279.html">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="https://www.sztv.com.cn/dianshi.shtml?id=24725" href="https://www.sztv.com.cn/dianshi.shtml?id=24725" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(218 70% 52%),hsl(258 65% 44%))">深</div>
+          <div class="info">
+            <div class="name">深圳网络广播电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://www.sztv.com.cn/dianshi.shtml?id=24725" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://www.sztv.com.cn/dianshi.shtml?id=24725" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://www.sztv.com.cn/dianshi.shtml?id=24725">✕</button>
+          </span>
+        </a></div></section><section class="group">
+      <div class="group-head"><h2>境外 · 电视台</h2><span class="count">3 家</span><span class="line"></span></div>
+      <div class="grid" data-group="other">
+        <a class="card" draggable="false" data-id="https://koryofront.org/live-tv" href="https://koryofront.org/live-tv" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(159 70% 52%),hsl(199 65% 44%))">朝</div>
+          <div class="info">
+            <div class="name">朝鲜中央电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="https://koryofront.org/live-tv" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="https://koryofront.org/live-tv" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="https://koryofront.org/live-tv">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="c_1798642412286" href="https://www.mnb.mn/live" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(105 70% 52%),hsl(145 65% 44%))">蒙</div>
+          <div class="info">
+            <div class="name">蒙古国电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="c_1798642412286" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="c_1798642412286" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="c_1798642412286">✕</button>
+          </span>
+        </a>
+        <a class="card" draggable="false" data-id="c_1798642499662" href="https://www.btvlive.gov.bd/" target="_blank" rel="noopener noreferrer">
+          <div class="badge" style="background:linear-gradient(135deg,hsl(351 70% 52%),hsl(31 65% 44%))">孟</div>
+          <div class="info">
+            <div class="name">孟加拉国电视台</div>
+            <div class="meta"></div>
+          </div>
+          <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          <span class="ops">
+            <button type="button" class="up" title="上移" data-id="c_1798642499662" disabled="" style="opacity:.3">↑</button>
+            <button type="button" class="down" title="下移" data-id="c_1798642499662" disabled="" style="opacity:.3">↓</button>
+            <button type="button" class="del" title="删除" data-id="c_1798642499662">✕</button>
+          </span>
+        </a></div></section></div>
 
   <footer>
     <button class="btn btn-ghost" id="resetBtn">恢复默认</button>
@@ -238,9 +769,9 @@
       <label>所属分组</label>
       <select id="fGroup">
         <option value="central">中央台</option>
-        <option value="province" selected>省级台</option>
+        <option value="province" selected="">省级台</option>
         <option value="city">城市台</option>
-        <option value="other">其他</option>
+        <option value="other">境外</option>
       </select>
     </div>
     <div class="field">
@@ -313,7 +844,7 @@ const GROUP_META = {
   central:  {title:"中央广播电视总台", en:"National"},
   province: {title:"省级 · 自治区 · 直辖市", en:"Provincial"},
   city:     {title:"城市 · 省会台", en:"City"},
-  other:    {title:"其他 · 电视台", en:"Other"},
+  other:    {title:"境外 · 电视台", en:"Other"},
 };
 const GROUP_ORDER = ["central","province","city","other"];
 const NOTE_LABEL = {login:"需登录", offline:"无信号 / 不可用", city:"省会"};
@@ -322,6 +853,14 @@ const NOTE_LABEL = {login:"需登录", offline:"无信号 / 不可用", city:"�
 const LS_KEY = "tv_dir_v2";
 let store = loadStore();
 function loadStore(){
+  // 优先读取文件内嵌数据（导出/固化进仓库的页面自带），其次读本地存储
+  const emb = document.getElementById("embedded-store");
+  if(emb && emb.textContent){
+    try{
+      const s = JSON.parse(emb.textContent);
+      return {custom:s.custom||[], hidden:s.hidden||[], order:s.order||[], sort:s.sort||"default"};
+    }catch(e){}
+  }
   try{
     const raw = localStorage.getItem(LS_KEY);
     if(raw){ const s = JSON.parse(raw); return {custom:s.custom||[], hidden:s.hidden||[], order:s.order||[], sort:s.sort||"default"}; }
@@ -346,7 +885,7 @@ function badgeColor(str){
   const h2=(h+40)%360;
   return `linear-gradient(135deg,hsl(${h} 70% 52%),hsl(${h2} 65% 44%))`;
 }
-// 「其他」分组：手动归入其他的电视台
+// 「境外」分组：手动归入境外的电视台
 function isOther(s){ return s.group==="other"; }
 
 /* ===== 排序 ===== */
@@ -588,163 +1127,37 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
-/* ===== 导出 HTML 备份（含全部更新数据） ===== */
-function buildSnapshot(){
-  const sites = allSites().map(s=>({
-    id: s.id,
-    group: s.group,
-    name: s.name,
-    region: s.region,
-    url: s.url,
-    note: s.note || "",
-    noteType: s.noteType || "",
-    hidden: store.hidden.includes(s.id),
-    custom: s.id.startsWith("c_")
-  }));
+/* ===== 导出完整页面（含最新更改数据，可直接部署进仓库） ===== */
+function collectStore(){
   return {
-    exportedAt: new Date().toISOString(),
-    title: document.title,
-    sort: store.sort,
+    custom: store.custom,
+    hidden: store.hidden,
     order: store.order.slice(),
-    count: {
-      total: sites.length,
-      visible: sites.filter(x=>!x.hidden).length,
-      hidden: sites.filter(x=>x.hidden).length
-    },
-    sites
+    sort: store.sort,
+    exportedAt: new Date().toISOString()
   };
 }
 
-function renderExportDoc(snap){
-  const G = {
-    central:  "中央广播电视总台",
-    province: "省级 · 自治区 · 直辖市",
-    city:     "城市 · 省会台",
-    other:    "其他 · 电视台"
-  };
-  const ORDER = ["central","province","city","other"];
-  const esc = t => String(t==null?"":t).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const badgeColor = str=>{
-    let h=0;
-    for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))%360;}
-    const h2=(h+40)%360;
-    return `linear-gradient(135deg,hsl(${h} 70% 52%),hsl(${h2} 65% 44%))`;
-  };
-  const visible = snap.sites.filter(s=>!s.hidden);
-  const hidden  = snap.sites.filter(s=>s.hidden);
-
-  let sections = "";
-  ORDER.forEach(g=>{
-    const items = visible.filter(s=>s.group===g);
-    if(!items.length) return;
-    let cards = "";
-    items.forEach(s=>{
-      const tag = s.note ? `<span class="tag ${esc(s.noteType)}">${esc(s.note)}</span>` : "";
-      cards += `
-        <a class="card" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="badge" style="background:${badgeColor(s.region||"台")}">${esc((s.region||"台").slice(0,1))}</div>
-          <div class="info">
-            <div class="name">${esc(s.name)}</div>
-            <div class="meta">${tag}</div>
-            <div class="url">${esc(s.url)}</div>
-          </div>
-        </a>`;
-    });
-    sections += `<section class="group"><div class="group-head"><h2>${G[g]}</h2><span class="count">${items.length} 家</span><span class="line"></span></div><div class="grid">${cards}</div></section>`;
-  });
-
-  let hiddenBlock = "";
-  if(hidden.length){
-    let rows = "";
-    hidden.forEach(s=>{
-      rows += `<li>
-        <span class="h-name">${esc(s.name)}</span>
-        <span class="h-region">${esc(s.region)}</span>
-        <span class="h-url">${esc(s.url)}</span>
-        <span class="h-note">${esc(s.note)}</span>
-      </li>`;
-    });
-    hiddenBlock = `<details class="hidden-box"><summary>已删除 / 隐藏记录（${hidden.length} 条，备份保留）</summary><ul>${rows}</ul></details>`;
-  }
-
-  const json = JSON.stringify(snap).replace(/</g, "\\u003c");
-  const exportDate = new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(snap.exportedAt));
-
-  return `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(snap.title)} · 备份</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;color:#eef2ff;background:#0b1020;min-height:100vh;line-height:1.5;
-    background-image:radial-gradient(1200px 600px at 80% -10%,rgba(129,140,248,.18),transparent 60%),radial-gradient(1000px 500px at -10% 20%,rgba(56,189,248,.14),transparent 55%)}
-  .wrap{max-width:1280px;margin:0 auto;padding:28px 24px 60px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.18em;color:#38bdf8;text-transform:uppercase;margin-bottom:10px}
-  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8}
-  h1{font-size:clamp(26px,3.6vw,32px);font-weight:800}
-  h1 .grad{background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{margin-top:8px;color:#9aa6c7;font-size:14px}
-  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:10px 16px;min-width:104px}
-  .stat .num{font-size:22px;font-weight:800}
-  .stat .label{font-size:13px;color:#9aa6c7}
-  .group{margin-top:32px}
-  .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
-  .group-head h2{font-size:19px;font-weight:700}
-  .group-head .count{color:#6b7699;font-size:13px}
-  .group-head .line{flex:1;height:1px;background:rgba(255,255,255,.10)}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .card{display:flex;gap:12px;align-items:center;text-decoration:none;color:#eef2ff;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:12px 14px;transition:.2s}
-  .card:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
-  .badge{flex:0 0 44px;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
-  .info{flex:1;min-width:0}
-  .name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-  .url{font-size:12px;color:#6b7699;word-break:break-all;margin-top:3px}
-  .tag{font-size:12px;padding:2px 9px;border-radius:8px;line-height:1.4}
-  .tag.login{background:rgba(245,158,11,.15);color:#f59e0b}
-  .tag.offline{background:rgba(248,113,113,.15);color:#f87171}
-  .tag.city{background:rgba(56,189,248,.14);color:#38bdf8}
-  .hidden-box{margin-top:36px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:16px 18px}
-  .hidden-box summary{cursor:pointer;color:#9aa6c7;font-size:15px;font-weight:600}
-  .hidden-box ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px}
-  .hidden-box li{display:grid;grid-template-columns:1.4fr 1fr 2fr 1fr;gap:10px;font-size:13px;color:#9aa6c7;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:10px}
-  .h-name{color:#eef2ff;font-weight:600}
-  .h-url{word-break:break-all}
-  footer{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.10);color:#6b7699;font-size:13px}
-  @media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:760px){.wrap{padding:0 16px 40px}.grid{grid-template-columns:1fr}.hidden-box li{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="eyebrow"><span class="dot"></span> Exported Snapshot</div>
-  <h1>${esc(snap.title)} · <span class="grad">离线备份</span></h1>
-  <p class="sub">导出时间：${esc(exportDate)}（北京时间）。本文件为只读快照，内嵌完整数据备份。</p>
-  <div class="stats">
-    <div class="stat"><div class="num">${snap.count.visible}</div><div class="label">当前可见</div></div>
-    <div class="stat"><div class="num">${snap.count.total}</div><div class="label">全部条目</div></div>
-    <div class="stat"><div class="num">${snap.count.hidden}</div><div class="label">已删除记录</div></div>
-  </div>
-  ${sections}
-  ${hiddenBlock}
-  <footer>由「${esc(snap.title)}」页面一键导出；完整原始数据见本文件末尾 <code>snapshot-data</code> 脚本块。</footer>
-</div>
-<script id="snapshot-data" type="application/json">${json}<\/script>
-</body>
-</html>`;
+function buildExportPage(){
+  const data = collectStore();
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  // 临时把最新数据写入内嵌脚本，随完整页面一并带出；导出后从当前页面移除
+  const emb = document.createElement("script");
+  emb.id = "embedded-store";
+  emb.type = "application/json";
+  emb.textContent = json;
+  document.head.appendChild(emb);
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  emb.remove();
+  return html;
 }
-
 document.getElementById("exportBtn").addEventListener("click", ()=>{
-  const snap = buildSnapshot();
-  const doc = renderExportDoc(snap);
+  const doc = buildExportPage();
   const blob = new Blob([doc], {type:"text/html;charset=utf-8"});
   const a = document.createElement("a");
   const now = new Date();
   const pad = n=>String(n).padStart(2,"0");
-  const fname = `全国网络广播电视台导航-备份-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.html`;
+  const fname = `全国网络广播电视台导航-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.html`;
   a.href = URL.createObjectURL(blob);
   a.download = fname;
   document.body.appendChild(a);
@@ -754,5 +1167,6 @@ document.getElementById("exportBtn").addEventListener("click", ()=>{
 
 render();
 </script>
-</body>
-</html>
+
+
+</body></html>
